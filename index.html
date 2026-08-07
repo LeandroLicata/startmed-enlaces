@@ -26,29 +26,6 @@
     --mono-bg: #f0ece1;
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #071a2c;
-      --surface: #0e2740;
-      --text: #EFE9DC;
-      --text-muted: #B9C2CC;
-      --accent: #E3C592;
-      --accent-line: #6f5a3a;
-      --border: #1c3a58;
-      --mono-bg: #0a2036;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #071a2c;
-    --surface: #0e2740;
-    --text: #EFE9DC;
-    --text-muted: #B9C2CC;
-    --accent: #E3C592;
-    --accent-line: #6f5a3a;
-    --border: #1c3a58;
-    --mono-bg: #0a2036;
-  }
-
   * { box-sizing: border-box; }
 
   body {
@@ -188,8 +165,6 @@
     white-space: nowrap;
     transition: opacity 0.15s ease;
   }
-  :root:not([data-theme="light"]) a.btn { background: var(--accent); color: var(--azul-oscuro); }
-  :root[data-theme="dark"] a.btn { background: var(--accent); color: var(--azul-oscuro); }
   a.btn:hover, a.btn:focus-visible { opacity: 0.82; }
   a.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
@@ -198,8 +173,6 @@
     text-decoration-color: var(--accent-line);
     text-underline-offset: 3px;
   }
-  :root:not([data-theme="light"]) a.link-inline { color: var(--accent); }
-  :root[data-theme="dark"] a.link-inline { color: var(--accent); }
   a.link-inline:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   /* Credentials table */
@@ -238,8 +211,6 @@
   }
   tr:last-child td { border-bottom: 1px solid var(--border); }
   td.user { color: var(--azul); font-weight: 600; }
-  :root:not([data-theme="light"]) td.user { color: var(--accent); }
-  :root[data-theme="dark"] td.user { color: var(--accent); }
   td.rol-serif, th.rol-serif-h {
     font-family: Georgia, serif;
     font-size: 0.88rem;
@@ -290,10 +261,6 @@
     font-size: 0.78rem;
   }
   .social-link:hover, .social-link:focus-visible { color: var(--azul); }
-  :root:not([data-theme="light"]) .social-link:hover,
-  :root:not([data-theme="light"]) .social-link:focus-visible { color: var(--accent); }
-  :root[data-theme="dark"] .social-link:hover,
-  :root[data-theme="dark"] .social-link:focus-visible { color: var(--accent); }
   .social-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 
   /* DB section */
