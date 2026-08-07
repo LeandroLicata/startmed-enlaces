@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StartMed — Enlaces del proyecto</title>
+<meta name="description" content="Demo, credenciales de prueba, diagrama de base de datos y equipo de StartMed.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏥</text></svg>">
+<style>
+  :root {
+    --azul: #003764;
+    --azul-oscuro: #00223d;
+    --dorado: #ab8451;
+    --dorado-linea: #C7A36E;
+    --gris: #59595B;
+    --hueso: #F6F3EC;
+    --marfil: #FFFFFF;
+    --linea: #E4DFD3;
+    --bg: var(--hueso);
+    --surface: var(--marfil);
+    --text: var(--azul-oscuro);
+    --text-muted: var(--gris);
+    --accent: var(--dorado);
+    --accent-line: var(--dorado-linea);
+    --border: var(--linea);
+    --mono-bg: #f0ece1;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #071a2c;
+      --surface: #0e2740;
+      --text: #EFE9DC;
+      --text-muted: #B9C2CC;
+      --accent: #E3C592;
+      --accent-line: #6f5a3a;
+      --border: #1c3a58;
+      --mono-bg: #0a2036;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #071a2c;
+    --surface: #0e2740;
+    --text: #EFE9DC;
+    --text-muted: #B9C2CC;
+    --accent: #E3C592;
+    --accent-line: #6f5a3a;
+    --border: #1c3a58;
+    --mono-bg: #0a2036;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Noto Serif', serif;
+    line-height: 1.55;
+    margin: 0;
+    padding: 5rem 1.5rem 6rem;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    margin-bottom: 3.2rem;
+  }
+
+  /* Misma placa que el hero de login: fondo hu-azul fijo, logo del
+     Hospital Universitario en blanco y "STARTMED" en Montserrat Black. */
+  .brand-plate {
+    background: var(--azul);
+    padding: 2.1rem 2rem 2.3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .hu-logo {
+    height: 2.5rem;
+    width: auto;
+    display: block;
+  }
+
+  h1.wordmark {
+    font-family: 'Montserrat', 'Century Gothic', 'Avenir Next', 'Futura', sans-serif;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    font-size: 1.6rem;
+    margin: 0;
+    color: #fff;
+  }
+
+  .wordmark-bar {
+    height: 4px;
+    width: 4rem;
+    border-radius: 999px;
+    background: var(--dorado-linea);
+  }
+
+  .tagline {
+    color: var(--text-muted);
+    font-size: 1.02rem;
+    max-width: 58ch;
+    margin: 0;
+  }
+
+  .pantone {
+    font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    opacity: 0.8;
+  }
+
+  .eyebrow {
+    font-family: 'Montserrat', 'Century Gothic', 'Avenir Next', 'Futura', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 0.6rem;
+  }
+
+  section {
+    padding: 2.6rem 0;
+    border-top: 1px solid var(--border);
+  }
+  section:first-of-type { border-top: none; padding-top: 0; }
+
+  h2 {
+    font-family: 'Montserrat', 'Century Gothic', 'Avenir Next', 'Futura', sans-serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin: 0 0 0.3rem;
+    color: var(--text);
+  }
+
+  .section-desc {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin: 0 0 1.4rem;
+    max-width: 60ch;
+  }
+
+  /* Demo block */
+  .demo-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.5rem 1.7rem;
+  }
+  .demo-box .label {
+    font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+    font-size: 1rem;
+    color: var(--text);
+  }
+  .demo-note {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 0.9rem;
+  }
+
+  a.btn {
+    font-family: 'Montserrat', 'Century Gothic', 'Avenir Next', 'Futura', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    color: var(--bg);
+    background: var(--azul);
+    padding: 0.7rem 1.3rem;
+    white-space: nowrap;
+    transition: opacity 0.15s ease;
+  }
+  :root:not([data-theme="light"]) a.btn { background: var(--accent); color: var(--azul-oscuro); }
+  :root[data-theme="dark"] a.btn { background: var(--accent); color: var(--azul-oscuro); }
+  a.btn:hover, a.btn:focus-visible { opacity: 0.82; }
+  a.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  a.link-inline {
+    color: var(--azul);
+    text-decoration-color: var(--accent-line);
+    text-underline-offset: 3px;
+  }
+  :root:not([data-theme="light"]) a.link-inline { color: var(--accent); }
+  :root[data-theme="dark"] a.link-inline { color: var(--accent); }
+  a.link-inline:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Credentials table */
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+    font-size: 0.86rem;
+  }
+  caption {
+    text-align: left;
+    font-family: Georgia, serif;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 0.6rem;
+    caption-side: bottom;
+    padding-top: 0.8rem;
+  }
+  th {
+    font-family: 'Montserrat', 'Century Gothic', 'Avenir Next', 'Futura', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-align: left;
+    padding: 0.55rem 0.9rem;
+    border-bottom: 1px solid var(--accent-line);
+  }
+  td {
+    padding: 0.65rem 0.9rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  tr:last-child td { border-bottom: 1px solid var(--border); }
+  td.user { color: var(--azul); font-weight: 600; }
+  :root:not([data-theme="light"]) td.user { color: var(--accent); }
+  :root[data-theme="dark"] td.user { color: var(--accent); }
+  td.rol-serif, th.rol-serif-h {
+    font-family: Georgia, serif;
+    font-size: 0.88rem;
+  }
+
+  /* Team directory */
+  .directory {
+    display: flex;
+    flex-direction: column;
+  }
+  .person {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .person:last-child { border-bottom: none; }
+  .person-name {
+    font-family: 'Montserrat', 'Century Gothic', 'Avenir Next', 'Futura', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text);
+  }
+  .person-links {
+    display: flex;
+    gap: 1.1rem;
+    font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+    font-size: 0.82rem;
+  }
+  .person-links a { color: var(--text-muted); text-decoration: none; border-bottom: 1px solid transparent; }
+  .person-links a:hover, .person-links a:focus-visible { color: var(--azul); border-bottom-color: var(--accent-line); }
+  :root:not([data-theme="light"]) .person-links a:hover,
+  :root:not([data-theme="light"]) .person-links a:focus-visible { color: var(--accent); }
+  :root[data-theme="dark"] .person-links a:hover,
+  :root[data-theme="dark"] .person-links a:focus-visible { color: var(--accent); }
+  .person-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* DB section */
+  .db-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.5rem 1.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .db-stats {
+    font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    display: flex;
+    gap: 1.4rem;
+  }
+  .db-stats strong { color: var(--text); font-variant-numeric: tabular-nums; }
+
+  footer {
+    margin-top: 3.5rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  @media (max-width: 520px) {
+    body { padding: 3.2rem 1.1rem 4rem; }
+    h1.wordmark { font-size: 1.6rem; }
+    .demo-box, .db-box { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="brand">
+    <div class="brand-plate">
+      <svg class="hu-logo" viewBox="0 0 1080 360" role="img" aria-label="Hospital Universitario">
+        <path fill="#fff" d="M369.5,171c0,34.2-7.1,64-21.4,89.3-14.3,25.3-32.6,43.6-54.8,54.8-22.3,11.2-43.9,16.9-65,16.9s-44.7-5.2-66.8-15.5c-19.2-11.2-37.5-26.4-54.8-45.3-17.3-19-26.7-31.5-28.1-37.6,4.7,3.7,15.4,11.3,32,23.2,76.6,54.9,192.7,14.8,192.7-85.5V28l66.3,66.5v76.5Z"/>
+        <path fill="#fff" d="M182.6,254.2c-23.9,0-47.2-6.7-69.9-20-22.7-13.4-34.1-33.2-34.1-59.4V40.2l65.1,55.2v97.8c0,31.9,10.4,50,38.9,61.1Z"/>
+        <path fill="#fff" fill-rule="evenodd" d="M214.8,139.6c28.1,0,50.9,23.4,50.9,52.3s-22.8,52.3-50.9,52.3-50.9-23.4-50.9-52.3,22.8-52.3,50.9-52.3Z"/>
+        <g fill="#fff">
+          <path d="M405.2,178.8h11.6v23.3h23.2v-23.3h11.6v57.7h-11.6v-25.3h-23.2v25.3h-11.6v-57.7Z"/>
+          <path d="M490.4,177.8c8.9,0,15.8,2.7,20.8,8.2,5,5.4,7.5,12.6,7.5,21.6s-2.5,16.3-7.4,21.8c-4.9,5.5-11.9,8.3-20.9,8.3s-16-2.7-20.9-8.2c-4.9-5.5-7.4-12.8-7.4-21.9s2.5-16.4,7.4-21.7c4.9-5.4,11.9-8,20.9-8ZM490.4,228.5c5.5,0,9.5-2,12.2-6.1,2.7-4.1,4-9,4-14.8s-1.3-10.6-4-14.6c-2.7-4-6.7-6-12.2-6s-9.4,2-12.1,6.1c-2.7,4-4.1,8.9-4.1,14.6s1.3,10.9,4,14.9c2.6,4,6.7,6.1,12.2,6.1Z"/>
+          <path d="M560.3,189.4c-3.8-1.7-7.7-2.5-11.7-2.5s-4.6.6-6.4,1.9c-1.8,1.2-2.7,3.3-2.7,6.2s2.8,5.1,8.4,7.5c5.6,2.4,9.8,4.5,12.7,6.5,2.8,2,4.2,5.7,4.2,11.2s-2,10.4-6,13.2c-4,2.8-9.2,4.3-15.6,4.3s-5.9-.2-7.7-.6c-1.8-.4-4.2-.9-7.1-1.7l1.1-10.5c2,1.1,4.2,2,6.5,2.7,2.3.6,4.5,1,6.6,1s5-.6,7.1-1.9c2.1-1.3,3.2-3.1,3.2-5.6s-3-5.7-8.9-8.3c-5.9-2.6-10.1-4.8-12.7-6.5-2.5-1.7-3.8-5.3-3.8-10.7s1.9-10.5,5.8-13.3c3.9-2.9,8.7-4.3,14.4-4.3s9.7.7,13.8,2.1l-1.1,9.5Z"/>
+          <path d="M574.3,178.8h14.6c7.2,0,13,1.3,17.5,3.9,4.4,2.6,6.6,7.1,6.6,13.5s-2,11-6.1,13.9c-4.1,3-9.4,4.4-16.2,4.4h-4.9v21.9h-11.6v-57.7ZM585.9,205.5h4.1c3.4,0,6-.6,8-1.9,2-1.3,3-3.5,3-6.7s-1-5.4-3-6.9c-2-1.4-4.7-2.2-8-2.2h-4.1v17.6Z"/>
+          <path d="M620.3,178.8h11.6v57.7h-11.6v-57.7Z"/>
+          <path d="M654.8,187.9h-16.5v-9.1h44.7v9.1h-16.5v48.6h-11.6v-48.6Z"/>
+          <path d="M706.8,178.8h13.1l22.7,57.7h-12.8l-5-13.2h-23.4l-5,13.2h-12l22.5-57.7ZM713.2,190.4l-8.5,23.8h16.9l-8.4-23.8Z"/>
+          <path d="M750,178.8h11.6v48.6h22.4v9.1h-34v-57.7Z"/>
+        </g>
+        <g fill="#fff">
+          <path d="M404.8,265.5h11.6v33.4c0,5.2.9,9.3,2.8,12.1,1.9,2.8,4.9,4.2,9.2,4.2s7.2-1.4,9.1-4.3c1.9-2.9,2.9-6.9,2.9-12v-33.4h11.6v37c0,7.5-2,13-6,16.6-4,3.5-9.9,5.3-17.5,5.3s-13.6-1.7-17.6-5.2c-4-3.5-6-9-6-16.7v-37Z"/>
+          <path d="M464.4,265.5h14.2s22,43.2,22,43.2l.2-43.2h11.1v57.7h-14.2l-22.1-43.2-.2,43.2h-11.1v-57.7Z"/>
+          <path d="M523.7,265.5h11.6v57.7h-11.6v-57.7Z"/>
+          <path d="M541.8,265.5h12.4l14.8,45.3,14.8-45.3h11.6l-19.4,57.7h-14.2l-19.9-57.7Z"/>
+          <path d="M602.9,265.5h34.1v9.1h-22.5v14.2h20.6v9.1h-20.6v16.2h22.7v9.1h-34.3v-57.7Z"/>
+          <path d="M647.9,265.5h12.5c6.3,0,11.1.2,14.4.7,3.3.4,6.3,1.8,8.9,4.1,2.6,2.3,3.9,5.9,3.9,10.9s-1.1,6.5-3.2,8.9c-2.2,2.5-5,4-8.7,4.5,1.4,0,2.6.6,3.5,1.8,1,1.1,1.8,2.6,2.6,4.3l9.3,22.6h-12.9l-6.9-18c-.9-2.3-1.8-3.8-2.9-4.7-1-.9-2.8-1.3-5.1-1.3h-3.7v24h-11.6v-57.7ZM659.4,290.2h3.8c4.8,0,8-.7,9.7-2.1,1.7-1.4,2.5-3.4,2.5-6s-1.1-5.1-3.3-6.1c-2.2-1-5.2-1.4-9-1.4h-3.8v15.6Z"/>
+          <path d="M730.4,276.1c-3.8-1.7-7.7-2.5-11.7-2.5s-4.5.6-6.4,1.9c-1.8,1.2-2.7,3.3-2.7,6.2s2.8,5.1,8.4,7.5c5.6,2.4,9.8,4.5,12.7,6.5,2.8,2,4.2,5.7,4.2,11.2s-2,10.4-6,13.2c-4,2.8-9.2,4.3-15.6,4.3s-5.9-.2-7.7-.6c-1.8-.4-4.2-.9-7.1-1.7l1.1-10.5c2,1.1,4.2,2,6.5,2.7,2.3.6,4.5,1,6.6,1s5-.6,7.1-1.9c2.1-1.3,3.2-3.1,3.2-5.6s-3-5.7-8.9-8.3c-5.9-2.6-10.1-4.8-12.7-6.5-2.5-1.7-3.8-5.3-3.8-10.7s1.9-10.5,5.8-13.3c3.9-2.9,8.7-4.3,14.4-4.3s9.7.7,13.8,2.1l-1.1,9.5Z"/>
+          <path d="M744.4,265.5h11.6v57.7h-11.6v-57.7Z"/>
+          <path d="M778.9,274.6h-16.5v-9.1h44.7v9.1h-16.5v48.6h-11.6v-48.6Z"/>
+          <path d="M830.9,265.5h13.1l22.7,57.7h-12.8l-5-13.2h-23.4l-5,13.2h-12l22.5-57.7ZM837.3,277.1l-8.5,23.8h16.9l-8.4-23.8Z"/>
+          <path d="M873.1,265.5h12.5c6.3,0,11.1.2,14.4.7,3.3.4,6.3,1.8,8.9,4.1,2.6,2.3,3.9,5.9,3.9,10.9s-1.1,6.5-3.2,8.9c-2.2,2.5-5,4-8.7,4.5,1.4,0,2.6.6,3.5,1.8,1,1.1,1.8,2.6,2.6,4.3l9.3,22.6h-12.9l-6.9-18c-.9-2.3-1.8-3.8-2.9-4.7-1-.9-2.8-1.3-5.1-1.3h-3.7v24h-11.6v-57.7ZM884.7,290.2h3.8c4.8,0,8-.7,9.7-2.1,1.7-1.4,2.5-3.4,2.5-6s-1.1-5.1-3.3-6.1c-2.2-1-5.2-1.4-9-1.4h-3.8v15.6Z"/>
+          <path d="M923.7,265.5h11.6v57.7h-11.6v-57.7Z"/>
+          <path d="M973.2,264.5c8.9,0,15.8,2.7,20.8,8.2,5,5.4,7.5,12.6,7.5,21.6s-2.5,16.3-7.4,21.8c-4.9,5.5-11.9,8.3-20.9,8.3s-16-2.7-20.9-8.2c-4.9-5.5-7.4-12.8-7.4-21.9s2.5-16.4,7.4-21.7c4.9-5.4,11.9-8,20.9-8ZM973.2,315.2c5.5,0,9.5-2,12.2-6.1,2.7-4.1,4-9,4-14.8s-1.3-10.6-4-14.6c-2.7-4-6.7-6-12.2-6s-9.4,2-12.1,6.1c-2.7,4-4.1,8.9-4.1,14.6s1.3,10.9,4,14.9c2.6,4,6.7,6.1,12.2,6.1Z"/>
+        </g>
+      </svg>
+      <h1 class="wordmark">StartMed</h1>
+      <div class="wordmark-bar" aria-hidden="true"></div>
+    </div>
+    <p class="tagline">Sistema de gestión de cirugías del Hospital Universitario (UNCuyo) — agenda de quirófanos, autorizaciones, materiales, hemoderivados, evaluación pre-anestésica y consentimientos informados.</p>
+    <p class="pantone">Pantone 2955&nbsp;C · Pantone 465&nbsp;M — Manual de Marca, Hospital Universitario</p>
+  </div>
+
+  <section>
+    <p class="eyebrow">Demo en vivo</p>
+    <div class="demo-box">
+      <span class="label">startmed.onrender.com</span>
+      <a class="btn" href="https://startmed.onrender.com" target="_blank" rel="noopener">Entrar a la demo →</a>
+    </div>
+    <p class="demo-note">Corre en el plan free de Render — la primera carga después de un rato inactivo puede tardar un minuto.</p>
+  </section>
+
+  <section>
+    <p class="eyebrow">Usuarios de prueba</p>
+    <p class="section-desc">Cada uno aterriza en el panel que le corresponde a su rol. Probá con <code>admin</code> para ver todo el sistema.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Usuario</th>
+            <th>Contraseña</th>
+            <th class="rol-serif-h">Rol</th>
+            <th class="rol-serif-h">Entra a</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="user">admin</td>
+            <td>admin1234</td>
+            <td class="rol-serif">Administrador</td>
+            <td class="rol-serif">todo</td>
+          </tr>
+          <tr>
+            <td class="user">gonzalez</td>
+            <td>demo1234</td>
+            <td class="rol-serif">Gestor de quirófano</td>
+            <td class="rol-serif">/dashboard</td>
+          </tr>
+          <tr>
+            <td class="user">perez</td>
+            <td>demo1234</td>
+            <td class="rol-serif">Cirujano</td>
+            <td class="rol-serif">/cirujano</td>
+          </tr>
+          <tr>
+            <td class="user">lopez</td>
+            <td>demo1234</td>
+            <td class="rol-serif">Cirujano</td>
+            <td class="rol-serif">/cirujano</td>
+          </tr>
+          <tr>
+            <td class="user">ramos</td>
+            <td>demo1234</td>
+            <td class="rol-serif">Anestesista</td>
+            <td class="rol-serif">/anestesista</td>
+          </tr>
+          <tr>
+            <td class="user">mgarcia</td>
+            <td>paciente1234</td>
+            <td class="rol-serif">Paciente</td>
+            <td class="rol-serif">/mi-salud</td>
+          </tr>
+        </tbody>
+        <caption>Un 403 al entrar a una sección no es un error: es el middleware de rol haciendo su trabajo.</caption>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Base de datos</p>
+    <p class="section-desc">Diagrama entidad-relación completo del sistema, modelado en dbdiagram.io.</p>
+    <div class="db-box">
+      <div class="db-stats">
+        <span><strong>69</strong> tablas</span>
+        <span><strong>80</strong> foreign keys</span>
+        <span><strong>15</strong> migraciones</span>
+      </div>
+      <a class="btn" href="https://dbdiagram.io/d/Diagrama-de-sistema-Agenda-PREQUIRURGICA-6a5ff952c3a90dd98d88db09" target="_blank" rel="noopener">Ver diagrama →</a>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Equipo</p>
+    <div class="directory">
+      <div class="person">
+        <span class="person-name">Leandro Licata</span>
+        <span class="person-links">
+          <a href="https://www.linkedin.com/in/leandro-licata/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/LeandroLicata" target="_blank" rel="noopener">@LeandroLicata</a>
+        </span>
+      </div>
+      <div class="person">
+        <span class="person-name">Matías Rodríguez</span>
+        <span class="person-links">
+          <a href="https://www.linkedin.com/in/matias-rodriguez-156363229/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/MatiasRodriguez30" target="_blank" rel="noopener">@MatiasRodriguez30</a>
+        </span>
+      </div>
+      <div class="person">
+        <span class="person-name">Gonzalo Tapia</span>
+        <span class="person-links">
+          <a href="https://www.linkedin.com/in/gonzalo-nicolas-tapia/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/Gonzalo-Tapia" target="_blank" rel="noopener">@Gonzalo-Tapia</a>
+        </span>
+      </div>
+      <div class="person">
+        <span class="person-name">Jonatan Cala</span>
+        <span class="person-links">
+          <a href="https://www.linkedin.com/in/jhonni-cala-196730308/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/cala-jhonni1046" target="_blank" rel="noopener">@cala-jhonni1046</a>
+        </span>
+      </div>
+      <div class="person">
+        <span class="person-name">Federico Calafiore</span>
+        <span class="person-links">
+          <a href="https://www.linkedin.com/in/federico-calafiore/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/Fede1809" target="_blank" rel="noopener">@Fede1809</a>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>StartMed</span>
+    <span>Hospital Universitario · UNCuyo</span>
+  </footer>
+</div>
+</body>
+</html>
